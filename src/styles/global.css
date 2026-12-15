@@ -15,7 +15,6 @@ html,
 body {
     display: flex;
     flex-direction: column;
-    height: 100%;
 }
 
 /* Scroll suave al saltar a anclas (ej. "Proceso" del navbar) */
@@ -59,7 +58,13 @@ textarea {
 
 body {
     font-size: 1.6rem;
-    justify-content: space-between;
+    /* min-height y no height: el body es el bloque contenedor del sticky de
+       .Nav-bar, así que con una altura fija al viewport la barra solo podía
+       pegarse dentro de ese rango y se despegaba al pasarlo (812 - 80 = 732px
+       de scroll en móvil). Con min-height el body crece con el contenido y la
+       barra queda fija a cualquier altura; el footer sigue abajo en páginas
+       cortas porque el main se estira (flex: 1). */
+    min-height: 100dvh;
     background-color: var(--background_main);
     margin: 0 2rem;
 }
@@ -207,6 +212,10 @@ main {
     justify-content: center;
     align-items: center;
     height: auto;
+    /* Absorbe el espacio sobrante del body para empujar el footer abajo en
+       páginas cortas (antes lo hacía el justify-content: space-between del
+       body, que repartía el hueco y dejaba aire debajo del footer). */
+    flex: 1;
     background-color: var(--background_main);
 }
 
