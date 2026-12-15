@@ -103,7 +103,6 @@ body {
     --border_color: var(--line-soft);
     --subtitle_color: var(--azul);
     --footer_color: var(--bg-footer);
-    --footer_font1: 1.5rem;
     --footer_font2: 1.4rem;
     --font_standard: 1.3rem;
     --font_medium: 1.6rem;
@@ -134,7 +133,7 @@ body {
     width: 100vw;
     margin-left: calc(50% - 50vw);
     min-height: 8rem;
-    padding: 2.6rem 3.6rem;
+    padding: 0.9rem 3.6rem;
     background-color: var(--bg-glass);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -142,17 +141,18 @@ body {
 }
 
 .Nav-logo {
-    font-family: var(--font-sans);
-    font-size: 2rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: var(--text-heading);
-    text-decoration: none;
+    display: block;
+    line-height: 0;
+    flex-shrink: 0;
 }
 
-.Nav-logo-accent {
-    font-style: italic;
-    color: var(--azul);
+.Nav-logo img {
+    display: block;
+    /* 6.1rem y no 6.2: .Nav-bar es border-box, así que su min-height de 8rem
+       incluye el borde inferior de 1px y deja 7.9rem para padding + contenido.
+       0.9 + 6.1 + 0.9 = 7.9rem, con lo que la barra mide 80px exactos. */
+    height: 6.1rem;
+    width: auto;
 }
 
 /* Navegación central: oculta en móvil para no saturar la barra */
@@ -496,11 +496,13 @@ main {
 }
 
 .Brand-name {
-    font-size: var(--footer_font1);
-    font-weight: 700;
-    font-style: italic;
-    color: var(--title_color);
     margin-bottom: 1.6rem;
+}
+
+.Brand-name img {
+    display: block;
+    width: 16rem;
+    height: auto;
 }
 
 .Brand-copy {
@@ -509,6 +511,7 @@ main {
     font-style: italic;
     color: var(--title_color);
     margin-bottom: 1.6rem;
+    text-align: center;
 }
 
 /* Media Queries */
